@@ -1,0 +1,193 @@
+.comp-container {
+  padding: 0 20px 100px;
+  background-color: #050505;
+  display: flex;
+  justify-content: center;
+}
+
+.comp-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  overflow-x: auto; /* IMPORTANTE: Permite rolar pro lado */
+  background: #0a0a0a;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
+}
+
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* Força largura mínima pra tabela não espremer */
+}
+
+/* CABEÇALHO */
+.comp-table th {
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  background: #0f0f0f;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.feature-header {
+  text-align: left;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  color: #666;
+  width: 30%;
+}
+
+.plan-name {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.plan-price {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.plan-price small {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Coluna Recomendada */
+.recommended {
+  background: rgba(255, 31, 72, 0.03) !important;
+  border-top: 4px solid #ff1f48;
+}
+
+.rec-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff1f48;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px rgba(255, 31, 72, 0.4);
+  white-space: nowrap;
+}
+
+.rec-cell {
+  background: rgba(255, 31, 72, 0.02);
+  font-weight: 600;
+  color: #fff !important;
+}
+
+/* CORPO */
+.comp-table td {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 0.95rem;
+}
+
+.section-row td {
+  background: #111;
+  text-align: left;
+  padding: 10px 30px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #444;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.feat-name {
+  text-align: left !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc !important;
+  font-weight: 500;
+}
+
+.check-ok { color: #00ff88; }
+.check-no { color: #333; }
+.icon-crown { color: #FFD700; fill: #FFD700; }
+.icon-gold { color: #ffbc00; }
+
+.highlight-text { color: #fff; font-weight: 700; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+.premium-text { color: #FFD700; font-weight: 800; text-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
+
+.action-row td {
+  border-bottom: none;
+  padding-top: 30px;
+  padding-bottom: 40px;
+}
+
+.btn-buy {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.btn-buy:hover {
+  border-color: #fff;
+  background: rgba(255,255,255,0.05);
+}
+
+.btn-rec {
+  background: #ff1f48;
+  border-color: #ff1f48;
+  box-shadow: 0 0 20px rgba(255, 31, 72, 0.2);
+}
+
+.btn-rec:hover {
+  background: #ff4769;
+  border-color: #ff4769;
+  box-shadow: 0 0 30px rgba(255, 31, 72, 0.5);
+}
+
+/* --- RESPONSIVIDADE MOBILE --- */
+@media (max-width: 900px) {
+  .comp-container {
+    padding: 0 10px 80px;
+  }
+
+  .comp-wrapper {
+    /* Dica visual de scroll */
+    background: linear-gradient(90deg, #0a0a0a 30%, rgba(255,255,255,0.05) 100%);
+  }
+
+  .comp-table th, .comp-table td {
+    padding: 15px 10px;
+    font-size: 0.85rem;
+  }
+
+  .plan-name {
+    font-size: 0.9rem;
+  }
+
+  .plan-price {
+    font-size: 1.3rem;
+  }
+  
+  .btn-buy {
+    padding: 8px 0;
+    font-size: 0.75rem;
+  }
+}

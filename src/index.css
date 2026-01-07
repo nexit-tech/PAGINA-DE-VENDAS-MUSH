@@ -1,0 +1,71 @@
+/* src/index.css */
+
+html {
+  scroll-behavior: smooth; /* <--- O SEGREDINHO DO SCROLL SUAVE */
+}
+
+:root {
+  --mush-red: #ff1f48;       
+  --bg-dark: #050505;        
+  --font-primary: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  
+  /* --- REGRA SUPREMA PARA ESCONDER O MOUSE --- */
+  /* Aplica em TUDO. Garante que só o nosso cursor personalizado apareça. */
+  cursor: none !important; 
+}
+
+/* Reforçando para estados específicos que costumam "vazar" o mouse padrão */
+body, 
+a, a:hover, a:active, a:focus,
+button, button:hover, button:active, button:focus,
+input, textarea, select,
+h1, h2, h3, h4, h5, h6, p, span, div, img, svg {
+  cursor: none !important;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-dark);
+  color: #fff;
+  overflow-x: hidden; 
+}
+
+/* Esconde Scrollbar (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar { 
+  display: none; 
+}
+
+/* Esconde Scrollbar (Firefox) */
+html, body { 
+  scrollbar-width: none; 
+  -ms-overflow-style: none; 
+}
+
+/* --- PERSONALIZAÇÃO DA SELEÇÃO DE TEXTO (HIGHLIGHT) --- */
+/* Quando o usuário arrasta o mouse para copiar texto */
+
+::selection {
+  background-color: var(--mush-red); /* Fundo fica Vermelho Mush */
+  color: #000000; /* Texto fica Preto para leitura perfeita */
+  text-shadow: none;
+}
+
+/* Compatibilidade com Firefox */
+::-moz-selection {
+  background-color: var(--mush-red);
+  color: #000000;
+  text-shadow: none;
+}
+
+/* --- IMPORTANTE: RESTAURA O COMPORTAMENTO PADRÃO NO MOBILE --- */
+@media (max-width: 1024px) {
+  * {
+    cursor: auto !important; /* Devolve o controle pro sistema */
+  }
+}

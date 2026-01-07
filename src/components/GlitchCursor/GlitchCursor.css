@@ -1,0 +1,53 @@
+/* src/components/GlitchCursor/GlitchCursor.css */
+
+.cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0; 
+  height: 0;
+  pointer-events: none; /* Deixa clicar através dele */
+  z-index: 10000; /* Fica acima de TUDO */
+  
+  /* Remove qualquer fundo ou borda estranha */
+  background: transparent !important;
+  
+  /* Garante que o movimento seja instantâneo (sem lag) */
+  will-change: transform;
+}
+
+/* Estilo Base dos Ícones */
+.cursor-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 31, 72, 0.4)); /* Sombra vermelha suave */
+}
+
+/* Ajuste Fino da Seta (Para a ponta ser o clique) */
+.cursor-icon:not(.hand-icon) {
+  transform: translate(-5px, -2px);
+}
+
+/* Ajuste Fino da Mãozinha (Para o indicador ser o clique) */
+.hand-icon {
+  /* A mãozinha geralmente precisa subir um pouco pra esquerda pra o dedo bater certo */
+  transform: translate(-8px, -2px); 
+}
+
+/* --- IMPORTANTE: SOME COM O CURSOR NO MOBILE --- */
+@media (max-width: 1024px) { 
+  /* 1024px pega Celulares e Tablets (iPads) */
+  .cursor-container {
+    display: none !important; /* Faz o elemento sumir do mapa */
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Detecta se o dispositivo é touch (celular de verdade) */
+@media (hover: none) and (pointer: coarse) {
+  .cursor-container {
+    display: none !important;
+  }
+}

@@ -1,0 +1,231 @@
+.pricing-section {
+  padding: 60px 20px 100px;
+  background-color: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- TOGGLE (BOTÃO DE TROCA) --- */
+.pricing-toggle-container {
+  margin-bottom: 60px;
+}
+
+.pricing-toggle {
+  background: #111;
+  padding: 5px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  gap: 5px;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  padding: 12px 30px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.toggle-btn.active {
+  background: #ff1f48;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255, 31, 72, 0.4);
+}
+
+.toggle-btn:hover:not(.active) {
+  color: #fff;
+}
+
+/* --- GRID DE CARDS --- */
+.pricing-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.price-card {
+  background: linear-gradient(145deg, #0a0a0a, #0f0f0f);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 320px;
+  position: relative;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 31, 72, 0.3);
+}
+
+.premium-border {
+  border: 1px solid rgba(255, 31, 72, 0.2);
+  background: linear-gradient(145deg, #0f0505, #140505);
+}
+
+.popular-card {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255, 31, 72, 0.5);
+  z-index: 2;
+}
+
+.popular-card:hover {
+  transform: scale(1.08);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff1f48;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap; /* Não quebra linha */
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.plan-duration {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.plan-price-box {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: #fff;
+}
+
+.currency {
+  font-size: 1rem;
+  margin-top: 5px;
+  color: #888;
+}
+
+.value {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 30px;
+}
+
+.feature-list {
+  list-style: none;
+  margin-bottom: 40px;
+  flex-grow: 1;
+  padding: 0;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+.feat-icon {
+  color: #ff1f48;
+  display: flex;
+  align-items: center;
+}
+
+.btn-subscribe {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-subscribe:hover {
+  background: #fff;
+  color: #000;
+}
+
+.btn-premium {
+  background: rgba(255, 31, 72, 0.1);
+  border-color: rgba(255, 31, 72, 0.3);
+}
+
+.btn-premium:hover {
+  background: #ff1f48;
+  border-color: #ff1f48;
+  color: #fff;
+}
+
+/* --- RESPONSIVIDADE MOBILE --- */
+@media (max-width: 768px) {
+  .pricing-section {
+    padding: 40px 15px 80px;
+  }
+
+  /* Ajuste do Botão Switch */
+  .pricing-toggle {
+    width: 100%;
+    justify-content: center;
+    padding: 4px;
+  }
+
+  .toggle-btn {
+    padding: 10px 10px;
+    font-size: 0.8rem;
+    width: 50%;
+  }
+
+  /* Cards em Coluna */
+  .pricing-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .price-card {
+    width: 100%;
+    max-width: 380px;
+  }
+  
+  /* Remove escala exagerada no mobile pra não cortar */
+  .popular-card {
+    transform: scale(1.02);
+  }
+  
+  .popular-card:hover {
+    transform: scale(1.02);
+  }
+}

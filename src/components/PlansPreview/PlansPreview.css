@@ -1,0 +1,285 @@
+.plans-section {
+  background-color: #050505;
+  padding: 120px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efeito de luz ambiente vermelha no fundo */
+.plans-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 31, 72, 0.08), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.plans-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- HEADER --- */
+.plans-header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.plans-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  letter-spacing: -2px;
+}
+
+.plans-subtitle {
+  color: #888;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+/* Barra de Specs (Hardware) */
+.specs-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px 25px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.spec-item {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.spec-item svg { color: var(--mush-red); }
+
+.spec-separator { color: #333; }
+
+/* --- GRID --- */
+.plans-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* --- CARD DESIGN --- */
+.plan-card {
+  background: linear-gradient(145deg, #0a0a0a, #111);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 340px;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Efeito Hover */
+.plan-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 31, 72, 0.3);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* CARD DESTAQUE (Mensal Spot) */
+.plan-card.highlight-card {
+  border: 1px solid var(--mush-red);
+  background: linear-gradient(145deg, #0f0f0f, #161616);
+  box-shadow: 0 0 30px rgba(255, 31, 72, 0.1);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.plan-card.highlight-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(255, 31, 72, 0.2);
+}
+
+/* CARD PREMIUM (Mensal Premium) */
+.plan-card.premium-card {
+  background: linear-gradient(145deg, #1a0505, #0a0a0a); /* Leve tom vermelho escuro */
+}
+
+/* --- BADGES E TEXTOS --- */
+.plan-badge {
+  background: rgba(255, 255, 255, 0.05);
+  color: #888;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.highlight-card .plan-badge {
+  background: var(--mush-red);
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 31, 72, 0.4);
+}
+
+.premium-card .plan-badge {
+  background: #fff;
+  color: #000;
+}
+
+.plan-duration {
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+}
+
+.plan-price {
+  color: #fff;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.currency {
+  font-size: 1.2rem;
+  margin-top: 5px;
+  margin-right: 5px;
+  color: #666;
+}
+
+.plan-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  margin-bottom: 30px;
+}
+
+/* Features */
+.plan-features {
+  list-style: none;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.plan-features li {
+  color: #a3a3a3;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.check-icon {
+  color: var(--mush-red);
+  min-width: 16px;
+}
+
+/* --- BOTÃO --- */
+.btn-plan {
+  width: 100%;
+  padding: 18px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-plan:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Botão do Destaque */
+.highlight-card .btn-plan {
+  background: var(--mush-red);
+  border-color: var(--mush-red);
+  box-shadow: 0 0 15px rgba(255, 31, 72, 0.3);
+}
+
+.highlight-card .btn-plan:hover {
+  background: #ff4769;
+  border-color: #ff4769;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255, 31, 72, 0.6);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .plan-card.highlight-card {
+    transform: scale(1);
+  }
+  
+  .specs-bar {
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 20px;
+  }
+  
+  .spec-separator { display: none; }
+}
+
+.plans-footer {
+  text-align: center;
+  margin-top: 60px; /* Espaço para respirar depois dos cards */
+  position: relative;
+  z-index: 2;
+}
+
+.btn-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 25px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-view-all:hover {
+  color: #fff;
+  border-color: var(--mush-red);
+  background: rgba(255, 31, 72, 0.1);
+  box-shadow: 0 0 20px rgba(255, 31, 72, 0.2);
+  gap: 15px; /* A setinha anda pro lado */
+}

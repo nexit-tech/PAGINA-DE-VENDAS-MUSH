@@ -1,0 +1,207 @@
+/* Container invisível para posicionar a navbar */
+.header-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  
+  /* --- ESTADO INICIAL (ESCONDIDO) --- */
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- ESTADO VISÍVEL --- */
+.header-container.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* A Navbar Pílula em si */
+.navbar-pill {
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  padding: 8px 10px 8px 20px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-right: 8px;
+  max-width: 90%;
+  width: auto; /* Deixa crescer conforme o conteúdo no PC */
+}
+
+/* --- LOGO --- */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+
+.brand-logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255, 31, 72, 0.5)); 
+}
+
+.brand-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.brand-name .highlight {
+  color: var(--mush-red, #ff1f48);
+}
+
+/* --- LINKS CENTRAIS --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-link {
+  text-decoration: none !important;
+  color: #ccc;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-link:hover {
+  color: white;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 4px;
+  height: 4px;
+  background-color: var(--mush-red, #ff1f48);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* --- BOTÃO SUPORTE --- */
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+
+.btn-support {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 6px 6px 20px;
+  border-radius: 100px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.support-text {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.support-icon-bg {
+  width: 32px;
+  height: 32px;
+  background-color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.btn-support:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-support:hover .support-icon-bg {
+  background-color: #5865F2;
+  transform: rotate(10deg);
+}
+
+/* --- RESPONSIVIDADE MOBILE (A MÁGICA ACONTECE AQUI) --- */
+@media (max-width: 768px) {
+  .navbar-pill {
+    gap: 10px;
+    padding: 8px 12px;
+    width: 95%; /* Ocupa quase toda a largura */
+    justify-content: space-between;
+  }
+  
+  /* 1. Esconde o nome escrito "MUSHCLOUD" */
+  .brand-name {
+    display: none; 
+  }
+
+  /* Mantém o ícone do logo visível */
+  .brand-logo-img {
+    height: 28px;
+  }
+
+  /* 2. Ajusta tamanho dos links para caberem */
+  .nav-links {
+    gap: 15px;
+  }
+  
+  .nav-link {
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* 3. Botão Suporte vira só a bolinha (sem texto) */
+  .btn-support {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+
+  .support-text {
+    display: none; /* Tchau texto "Suporte" */
+  }
+
+  .support-icon-bg {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.1); /* Fica só o ícone */
+  }
+}

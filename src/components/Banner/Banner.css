@@ -1,0 +1,127 @@
+/* Container que segura tudo */
+.banner-tech-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Ocupa a tela toda */
+  background-color: #050505; /* Fundo base preto */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* O Canvas de Partículas */
+.tech-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Fica atrás do conteúdo */
+  /* Um pouco de opacidade para não brigar com o texto */
+  opacity: 0.8; 
+}
+
+/* Vignette: Escurece as bordas para dar foco no centro */
+.vignette-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background: radial-gradient(circle at center, transparent 0%, #050505 90%);
+  pointer-events: none; /* Deixa o mouse passar para interagir com o canvas */
+}
+
+/* Wrapper central */
+.banner-content-wrapper {
+  position: relative;
+  z-index: 10; /* Fica na frente de tudo */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Wrapper da Logo (Para posicionar o brilho atrás) */
+.logo-wrapper {
+  position: relative;
+  width: 250px; /* Ajuste o tamanho base da logo aqui */
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* A Imagem da Logo */
+.hero-logo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(0,0,0,0.8)); /* Sombra para destacar do fundo */
+  
+  /* Efeito de Reveal Inverso: 
+     Quando passa o mouse, ela fica preta (silhueta) 
+     e revela o brilho vermelho atrás com mais força 
+  */
+  transition: filter 0.3s ease;
+}
+
+.logo-wrapper:hover .hero-logo {
+  filter: brightness(0) drop-shadow(0 0 10px rgba(255, 31, 72, 0.8));
+}
+
+/* O Brilho vermelho atrás da logo */
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, var(--mush-red, #ff1f48) 0%, transparent 70%);
+  opacity: 0.15;
+  filter: blur(40px);
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.logo-wrapper:hover .logo-glow {
+  opacity: 0.4; /* Brilha mais no hover */
+}
+
+/* Textos */
+.tech-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 5vw; /* Responsivo */
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -2px;
+  line-height: 1;
+  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin: 0;
+}
+
+.tech-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  color: #ccc;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.highlight-text {
+  color: var(--mush-red, #ff1f48);
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba(255, 31, 72, 0.4);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .logo-wrapper { width: 180px; }
+  .tech-title { font-size: 3rem; }
+  .tech-subtitle { font-size: 0.9rem; letter-spacing: 2px; }
+}

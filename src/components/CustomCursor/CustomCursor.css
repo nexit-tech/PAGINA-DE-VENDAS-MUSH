@@ -1,0 +1,45 @@
+/* O Ponto Central (Seu mouse real) */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--mush-red, #ff1f48);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* Importante: não bloquear cliques */
+  z-index: 9999;
+  box-shadow: 0 0 10px rgba(255, 31, 72, 0.8);
+}
+
+/* O Círculo Externo (O rastro suave) */
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 31, 72, 0.5); /* Anel vermelho fraco */
+  border-radius: 50%;
+  position: fixed;
+  top: -20px; /* Metade da altura para centralizar */
+  left: -20px; /* Metade da largura para centralizar */
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* Quando passa em cima de algo clicável */
+.cursor-outline.hovered {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: -30px;
+  background-color: rgba(255, 31, 72, 0.1); /* Fundo vermelho bem leve */
+  border-color: transparent;
+}
+
+/* Esconde o cursor em mobile/tablet (telas touch não precisam disso) */
+@media (max-width: 768px) {
+  .cursor-dot, .cursor-outline {
+    display: none;
+  }
+}

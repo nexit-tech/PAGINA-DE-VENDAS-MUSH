@@ -1,0 +1,164 @@
+.features-section {
+  background-color: #050505;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Luz ambiente de fundo (Ambient Light) */
+.features-section::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 31, 72, 0.08) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.features-container {
+  max-width: 1200px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- TEXTOS --- */
+.features-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.5rem; /* Aumentei para ficar imponente */
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.highlight {
+  color: var(--mush-red, #ff1f48);
+  text-shadow: 0 0 25px rgba(255, 31, 72, 0.5);
+}
+
+.section-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  color: #888;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- GRID DE 3 CARDS --- */
+.features-grid {
+  display: grid;
+  /* Cria 3 colunas de tamanho igual */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 40px; /* Mais espaço entre eles */
+  padding: 0 20px;
+}
+
+/* --- O CARD ESTILIZADO --- */
+.feature-card {
+  position: relative;
+  background: linear-gradient(145deg, #0a0a0a, #0f0f0f);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 50px 30px;
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centralizado para ficar elegante */
+  text-align: center;
+}
+
+/* Glow vermelho escondido que aparece no hover */
+.card-bg-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(255, 31, 72, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* EFEITO HOVER NO CARD */
+.feature-card:hover {
+  transform: translateY(-15px); /* Sobe */
+  border-color: var(--mush-red, #ff1f48); /* Borda fica vermelha */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
+              0 0 20px rgba(255, 31, 72, 0.2); /* Brilho vermelho suave externo */
+}
+
+.feature-card:hover .card-bg-glow {
+  opacity: 1; /* Acende o fundo */
+}
+
+/* --- ÍCONE --- */
+.icon-box {
+  background-color: rgba(255, 255, 255, 0.03);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+  color: #fff;
+  transition: all 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover .icon-box {
+  background-color: var(--mush-red, #ff1f48);
+  color: #fff;
+  border-color: var(--mush-red, #ff1f48);
+  box-shadow: 0 0 30px rgba(255, 31, 72, 0.6); /* Ícone brilha muito */
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* --- TEXTOS DO CARD --- */
+.feature-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.feature-card p {
+  color: #a3a3a3;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* --- RESPONSIVIDADE (Celular) --- */
+@media (max-width: 900px) {
+  .features-grid {
+    grid-template-columns: 1fr; /* Vira 1 coluna no celular */
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
+}

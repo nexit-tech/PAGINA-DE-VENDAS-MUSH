@@ -1,0 +1,135 @@
+.plans-page {
+  padding: 120px 20px 80px;
+  background-color: #050505;
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.plans-page-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.plans-page-header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.plans-page-header p {
+  color: #888;
+  font-size: 1.2rem;
+}
+
+.table-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow-x: auto; /* Permite rolar no celular */
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 50px rgba(0,0,0,0.5);
+  background: #0a0a0a;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th, .comparison-table td {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.comparison-table th {
+  background: rgba(255,255,255,0.02);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.feature-col {
+  text-align: left !important;
+  width: 25%;
+  color: #888;
+}
+
+.feature-name {
+  text-align: left !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+/* Coluna Destaque (Meio) */
+.highlight-col {
+  background: rgba(255, 31, 72, 0.05) !important;
+  border-top: 2px solid var(--mush-red);
+  position: relative;
+}
+
+.highlight-cell {
+  background: rgba(255, 31, 72, 0.02);
+  font-weight: 700;
+  color: #fff;
+}
+
+.tag {
+  display: block;
+  font-size: 0.6rem;
+  background: var(--mush-red);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+  margin: 5px auto 0;
+}
+
+/* Ícones e Cores */
+.check { color: #00ff88; }
+.cross { color: #444; }
+.crown { color: #FFD700; }
+.premium-text { color: #FFD700; font-weight: bold; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+
+/* Preços */
+.price-row td {
+  font-size: 1.3rem;
+  font-weight: 800;
+  border-bottom: none;
+}
+
+.period {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 400;
+}
+
+/* Botões */
+.btn-table {
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-table:hover {
+  background: #fff;
+  color: #000;
+}
+
+.highlight-btn {
+  background: var(--mush-red);
+  border-color: var(--mush-red);
+}
+
+.highlight-btn:hover {
+  background: #ff4769;
+  box-shadow: 0 0 15px rgba(255, 31, 72, 0.5);
+  color: #fff;
+}
